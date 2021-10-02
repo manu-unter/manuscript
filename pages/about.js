@@ -30,11 +30,11 @@ export default function About() {
         technology. This blog is one of the ways I'm working on it. Others are
         my day job at{' '}
         <a
-          href="https://netlight.com"
+          href="https://jetbrains.com"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Netlight Consulting
+          JetBrains
         </a>{' '}
         and my contributions to Open Source projects like{' '}
         <a
