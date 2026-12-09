@@ -13,7 +13,7 @@ class Footer extends React.Component {
         }}
       >
         <div style={{ float: 'right' }}>
-          <Link href="/legal-notice">
+          <Link href="/legal-notice" legacyBehavior>
             <a>legal notice</a>
           </Link>{' '}
           &bull;{' '}
@@ -21,7 +21,7 @@ class Footer extends React.Component {
             rss
           </a>
         </div>
-        <Link href="/about">
+        <Link href="/about" legacyBehavior>
           <a>about</a>
         </Link>{' '}
         &bull;{' '}

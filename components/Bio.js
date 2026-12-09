@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from 'next/legacy/image';
 import Link from 'next/link';
 import React from 'react';
 import config from '../config';
@@ -21,7 +21,7 @@ export default function Bio() {
       </div>
       <p className={styles.text}>
         Blog by{' '}
-        <Link href="/about">
+        <Link href="/about" legacyBehavior>
           <a>{config.author}</a>
         </Link>
         , trying to improve the way we build and use technology. To me, the fun

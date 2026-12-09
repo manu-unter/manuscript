@@ -18,7 +18,7 @@ function SEO({ image, title, description, slug }) {
     <Head>
       <title>
         {title
-          ? `${title} — {siteTitle}`
+          ? `${title} — ${siteTitle}`
           : `${siteTitle} — A blog by Manuel Unterhofer`}
       </title>
       <meta name="description" content={metaDescription} />

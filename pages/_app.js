@@ -1,9 +1,16 @@
 import Head from 'next/head';
+import { useEffect } from 'react';
+import ConsentBanner from '../components/ConsentBanner';
 import Layout from '../components/Layout';
+import { initAnalytics } from '../lib/analytics';
 import config from '../config';
 import './global.css';
 
 export default function CustomApp({ Component, pageProps }) {
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
   return (
     <Layout title={config.title}>
       <Head>
@@ -13,6 +20,7 @@ export default function CustomApp({ Component, pageProps }) {
         />
       </Head>
       <Component {...pageProps} />
+      <ConsentBanner />
     </Layout>
   );
 }

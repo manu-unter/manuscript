@@ -1,5 +1,9 @@
-# manuscript (WIP)
+# manuscript
 
-My personal blog. Forked from [Gatsby blog starter](https://github.com/gatsbyjs/gatsby-starter-blog). Syntax theme based on [Sarah Drasner's Night Owl](https://github.com/sdras/night-owl-vscode-theme/) with small tweaks.
+My personal blog at [manuscript.blog](https://manuscript.blog). Next.js, exported as a static site (`out/`). Syntax theme based on [Sarah Drasner's Night Owl](https://github.com/sdras/night-owl-vscode-theme/) with small tweaks.
 
-To run locally, `yarn`, then `yarn dev`, then open https://localhost:8000.
+- Run locally: `yarn`, then `yarn dev`, then open http://localhost:3000.
+- Build: `yarn build` writes the static site to `out/`; `yarn start` serves it.
+- Analytics: [PostHog](https://posthog.com) EU cloud, only after the visitor accepts the consent banner (`cookieless_mode: 'on_reject'`). Set `NEXT_PUBLIC_POSTHOG_KEY` (the project API key, public by design) at build time; without it analytics and the banner stay off. Code in `lib/analytics.js`.
+- Feature flag `article-end-cta` (variants `control`, `follow`) shows a follow prompt under articles; clicks are captured as `cta_clicked`. Theme switches are captured as `theme_toggled`.
+- Deploy: import the repo in Vercel (framework Next.js, defaults), add `NEXT_PUBLIC_POSTHOG_KEY` as an environment variable.

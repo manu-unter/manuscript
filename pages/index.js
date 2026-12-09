@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from 'next/legacy/image';
 import Link from 'next/link';
 import React from 'react';
 import Bio from '../components/Bio';
@@ -27,7 +27,7 @@ export default function ArticleList({ articles }) {
             timeToRead,
           }) => {
             return (
-              <Link href={`/${slug}`} key={slug}>
+              <Link href={`/${slug}`} key={slug} legacyBehavior>
                 <a className={styles.link} rel="bookmark">
                   <article className={styles.article}>
                     <header className={styles.articleHeader}>
