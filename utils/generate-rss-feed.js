@@ -16,7 +16,7 @@ export default function generateRssFeed(allArticles) {
 
   allArticles.forEach(({ title, date, slug, spoiler, contentHtml }) => {
     const postText = `
-        <div style="margin-top=55px; font-style: italic;">(This is an article posted to my blog at manuscript.blog. You can read it online by <a href="${
+        <div style="margin-top=55px; font-style: italic;">(This is an article posted to my blog at manuscript-blog.vercel.app. You can read it online by <a href="${
           siteUrl + slug
         }">clicking here</a>.)</div>
     `;
