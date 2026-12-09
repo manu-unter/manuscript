@@ -1,6 +1,6 @@
 # manuscript
 
-My personal blog at [manuscript.blog](https://manuscript.blog). Next.js, exported as a static site (`out/`). Syntax theme based on [Sarah Drasner's Night Owl](https://github.com/sdras/night-owl-vscode-theme/) with small tweaks.
+My personal blog (Next.js, originally forked from the Gatsby blog starter) at [manuscript.blog](https://manuscript.blog). Exported as a static site (`out/`). Syntax theme based on [Sarah Drasner's Night Owl](https://github.com/sdras/night-owl-vscode-theme/) with small tweaks.
 
 - Run locally: `yarn`, then `yarn dev`, then open http://localhost:3000.
 - Build: `yarn build` writes the static site to `out/`; `yarn start` serves it.
