@@ -62,7 +62,7 @@ export default function Layout({ title, children }) {
                 ),
               }}
               checked={theme === 'dark'}
-              onChange={e => {
+              onChange={(e) => {
                 const next = e.target.checked ? 'dark' : 'light';
                 window.__setPreferredTheme(next);
                 track('theme_toggled', { theme: next });

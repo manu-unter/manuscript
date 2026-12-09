@@ -98,7 +98,7 @@ export default function Article({
 
 export function getStaticPaths() {
   return {
-    paths: getAllArticleSlugs().map(slug => ({
+    paths: getAllArticleSlugs().map((slug) => ({
       params: { slug },
     })),
     fallback: false,

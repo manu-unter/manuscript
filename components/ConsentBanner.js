@@ -12,7 +12,7 @@ export default function ConsentBanner() {
 
   if (status !== 'pending') return null;
 
-  const decide = accepted => {
+  const decide = (accepted) => {
     setConsent(accepted);
     setStatus(accepted ? 'granted' : 'denied');
   };
