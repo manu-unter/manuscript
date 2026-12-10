@@ -1,0 +1,40 @@
+.banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(36rem, calc(100% - 2rem));
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  color: var(--textNormal);
+  box-shadow: var(--form-shadow);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+.banner p {
+  margin: 0 0 0.5rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.buttons button {
+  font: inherit;
+  padding: 0.3rem 0.9rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--hr);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.buttons .primary {
+  background: var(--textLink);
+  border-color: var(--textLink);
+  color: #fff;
+}

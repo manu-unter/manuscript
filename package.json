@@ -27,7 +27,8 @@
     "remark-slug": "^6.0.0",
     "rss": "^1.2.2",
     "sanitize-html": "^2.3.0",
-    "typography": "^0.16.19"
+    "typography": "^0.16.19",
+    "posthog-js": "^1.200.0"
   },
   "devDependencies": {
     "eslint": "^7.17.0",

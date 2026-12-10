@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/legacy/image';
 
+import ArticleEndCta from '../components/ArticleEndCta';
 import Bio from '../components/Bio';
 import SEO from '../components/SEO';
 import { formatPostDate, formatReadingTime } from '../utils/helpers';
@@ -56,6 +57,7 @@ export default function Article({
             </figure>
           </header>
           <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
+          <ArticleEndCta slug={slug} />
           <footer>
             <p>
               <a href={discussUrl} target="_blank" rel="noopener noreferrer">
@@ -96,7 +98,7 @@ export default function Article({
 
 export function getStaticPaths() {
   return {
-    paths: getAllArticleSlugs().map(slug => ({
+    paths: getAllArticleSlugs().map((slug) => ({
       params: { slug },
     })),
     fallback: false,

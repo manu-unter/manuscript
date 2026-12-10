@@ -9,6 +9,7 @@ import moon from '../assets/moon.png';
 import styles from './Layout.module.css';
 import Footer from './Footer';
 import Image from 'next/legacy/image';
+import { track } from '../lib/analytics';
 
 export default function Layout({ title, children }) {
   const [theme, setTheme] = useState(null);
@@ -61,9 +62,11 @@ export default function Layout({ title, children }) {
                 ),
               }}
               checked={theme === 'dark'}
-              onChange={e =>
-                window.__setPreferredTheme(e.target.checked ? 'dark' : 'light')
-              }
+              onChange={(e) => {
+                const next = e.target.checked ? 'dark' : 'light';
+                window.__setPreferredTheme(next);
+                track('theme_toggled', { theme: next });
+              }}
             />
           ) : (
             <div style={{ height: '24px' }} />
