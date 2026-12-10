@@ -8,7 +8,7 @@ import sun from '../assets/sun.png';
 import moon from '../assets/moon.png';
 import styles from './Layout.module.css';
 import Footer from './Footer';
-import Image from 'next/image';
+import Image from 'next/legacy/image';
 
 export default function Layout({ title, children }) {
   const [theme, setTheme] = useState(null);
@@ -34,7 +34,7 @@ export default function Layout({ title, children }) {
       <div className={styles.content}>
         <header className={styles.header}>
           <HeadlineComponent className={styles.blogTitle}>
-            <Link href="/">
+            <Link href="/" legacyBehavior>
               <a>{title}</a>
             </Link>
           </HeadlineComponent>

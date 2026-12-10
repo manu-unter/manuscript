@@ -73,3 +73,5 @@ yarn-error.log
 
 # RSS feed build output
 public/rss.xml
+# Static export
+out

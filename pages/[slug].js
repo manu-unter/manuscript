@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from 'next/legacy/image';
 
 import Bio from '../components/Bio';
 import SEO from '../components/SEO';
@@ -77,7 +77,7 @@ export default function Article({
             marginTop: rhythm(0.25),
           }}
         >
-          <Link href="/">
+          <Link href="/" legacyBehavior>
             <a
               style={{
                 boxShadow: 'none',

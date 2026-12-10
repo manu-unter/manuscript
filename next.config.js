@@ -1,19 +1,7 @@
-const withImages = require('next-images');
-
-module.exports = withImages({
-  inlineImageLimit: false,
-  async redirects() {
-    return [
-      {
-        source: '/future-proof-data-fetching-with-resource-hooks',
-        destination: '/future-proof-data-fetching-with-react',
-        permanent: true,
-      },
-      {
-        source: '/giving-names-meaning',
-        destination: '/how-to-give-meaningful-names',
-        permanent: true,
-      },
-    ];
-  },
-});
+// Static export: the whole blog is plain files in out/, hostable anywhere (GitHub Pages).
+module.exports = {
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
+  eslint: { ignoreDuringBuilds: true }, // old standalone config; run `yarn lint` separately
+};
