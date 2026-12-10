@@ -1,6 +1,7 @@
 import Image from 'next/legacy/image';
 import Link from 'next/link';
 import React from 'react';
+import posthog from 'posthog-js';
 import Bio from '../components/Bio';
 import SEO from '../components/SEO';
 import generateRssFeed from '../utils/generate-rss-feed';
@@ -28,7 +29,13 @@ export default function ArticleList({ articles }) {
           }) => {
             return (
               <Link href={`/${slug}`} key={slug} legacyBehavior>
-                <a className={styles.link} rel="bookmark">
+                <a
+                  className={styles.link}
+                  rel="bookmark"
+                  onClick={() =>
+                    posthog.capture('article_opened', { article_slug: slug })
+                  }
+                >
                   <article className={styles.article}>
                     <header className={styles.articleHeader}>
                       <h2 className={styles.articlePreviewTitle}>{title}</h2>

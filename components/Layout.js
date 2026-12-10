@@ -2,6 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import React, { useLayoutEffect, useState } from 'react';
 import { useRouter } from 'next/router';
+import posthog from 'posthog-js';
 import Toggle from './Toggle';
 
 import sun from '../assets/sun.png';
@@ -61,9 +62,11 @@ export default function Layout({ title, children }) {
                 ),
               }}
               checked={theme === 'dark'}
-              onChange={e =>
-                window.__setPreferredTheme(e.target.checked ? 'dark' : 'light')
-              }
+              onChange={e => {
+                const newTheme = e.target.checked ? 'dark' : 'light';
+                window.__setPreferredTheme(newTheme);
+                posthog.capture('theme_toggled', { theme: newTheme });
+              }}
             />
           ) : (
             <div style={{ height: '24px' }} />

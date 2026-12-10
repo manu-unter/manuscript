@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import React from 'react';
+import posthog from 'posthog-js';
 
 import { rhythm } from '../utils/typography';
+
+const trackFooterLink = link => () =>
+  posthog.capture('footer_link_clicked', { link });
 
 class Footer extends React.Component {
   render() {
@@ -17,7 +21,12 @@ class Footer extends React.Component {
             <a>legal notice</a>
           </Link>{' '}
           &bull;{' '}
-          <a href="/rss.xml" target="_blank" rel="noopener noreferrer">
+          <a
+            href="/rss.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={trackFooterLink('rss')}
+          >
             rss
           </a>
         </div>
@@ -29,6 +38,7 @@ class Footer extends React.Component {
           href="https://mobile.twitter.com/manu_unter"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={trackFooterLink('twitter')}
         >
           twitter
         </a>{' '}
@@ -37,6 +47,7 @@ class Footer extends React.Component {
           href="https://github.com/manu-unter"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={trackFooterLink('github')}
         >
           github
         </a>{' '}
@@ -45,6 +56,7 @@ class Footer extends React.Component {
           href="https://stackoverflow.com/users/4887966/manu-unter"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={trackFooterLink('stack_overflow')}
         >
           stack overflow
         </a>

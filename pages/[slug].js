@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/legacy/image';
+import posthog from 'posthog-js';
 
 import Bio from '../components/Bio';
 import SEO from '../components/SEO';
@@ -58,11 +59,27 @@ export default function Article({
           <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
           <footer>
             <p>
-              <a href={discussUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                href={discussUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  posthog.capture('article_discuss_clicked', {
+                    article_slug: slug,
+                  })
+                }
+              >
                 Discuss on Twitter
               </a>
               {` • `}
-              <a href={editUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                href={editUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  posthog.capture('article_edit_clicked', { article_slug: slug })
+                }
+              >
                 Edit on GitHub
               </a>
             </p>

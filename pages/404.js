@@ -1,6 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import posthog from 'posthog-js';
 
 function NotFoundPage() {
+  useEffect(() => {
+    posthog.logger?.warn('page not found', {
+      path: window.location.pathname,
+    });
+  }, []);
+
   return (
     <main>
       <h1>Not Found</h1>
