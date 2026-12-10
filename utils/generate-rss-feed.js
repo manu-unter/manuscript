@@ -45,4 +45,3 @@ export default function generateRssFeed(allArticles) {
 
   writeFileSync('./public/rss.xml', feedXml);
 }
-
