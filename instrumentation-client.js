@@ -6,11 +6,11 @@ const host = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim();
 
 if (token) {
   posthog.init(token, {
-    // Static export has no server to rewrite requests, so events go straight to PostHog.
-    api_host: host || 'https://us.i.posthog.com',
-    ui_host: host?.includes('eu.')
-      ? 'https://eu.posthog.com'
-      : 'https://us.posthog.com', // The PostHog app for your region
+    // In production this is '/ingest', proxied to PostHog EU by the rewrites in vercel.json.
+    // Locally (next dev ignores vercel.json) it is the EU ingest host itself.
+    api_host: host || 'https://eu.i.posthog.com',
+    // The project lives in PostHog EU; links into the PostHog app must point there.
+    ui_host: 'https://eu.posthog.com',
     // Include the defaults option as required by PostHog
     defaults: '2026-08-30',
     // Enables capturing unhandled exceptions via Error Tracking
